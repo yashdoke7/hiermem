@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HierMem — Constraint-Preserving Hierarchical Context Management for LLMs</title>
+  <meta name="description" content="HierMem is an OS-inspired hierarchical memory architecture for long-horizon LLM conversations. 4.7x compression, 93.3% constraint survival, outperforms RAG and full-history baselines." />
+  <meta name="keywords" content="HierMem, LLM, context management, hierarchical memory, long-horizon conversations, constraint preservation, RAG, NLP, arXiv" />
+  <meta name="author" content="Yash Doke" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="HierMem — Hierarchical Context Management for LLMs" />
+  <meta property="og:description" content="OS-inspired memory architecture achieving 4.7x compression and 93.3% constraint survival in long-horizon LLM conversations." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yashdoke7.github.io/llm-hiermem/" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-grid"></div>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="container">
+      <div class="nav-logo">🧠 <span>HierMem</span></div>
+      <ul class="nav-links">
+        <li><a href="#results">Results</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#benchmarks">Benchmarks</a></li>
+        <li><a href="https://github.com/yashdoke7/llm-hiermem" target="_blank">GitHub</a></li>
+        <li><a href="https://pypi.org/project/hiermem/" target="_blank">PyPI</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Published on PyPI &middot; Available on arXiv
+      </div>
+      <h1>
+        <span class="gradient-text">HierMem</span><br />
+        Constraint-Preserving Context<br />Management for LLMs
+      </h1>
+      <p class="hero-subtitle">
+        An OS-inspired hierarchical memory architecture that replaces brute-force context dumping with intelligent curation — achieving higher quality, strict constraint survival, and 4.7× compression.
+      </p>
+      <p class="hero-thesis">
+        "LLMs don't need everything — they only need what is relevant, curated intelligently like human recall."
+      </p>
+      <div class="hero-buttons">
+        <a href="https://github.com/yashdoke7/llm-hiermem" class="btn btn-primary" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          View on GitHub
+        </a>
+        <a href="https://pypi.org/project/hiermem/" class="btn btn-outline" target="_blank">
+          📦 Install from PyPI
+        </a>
+        <a href="https://huggingface.co/datasets/yashdoke7/hiermem-constraint-tracking" class="btn btn-outline" target="_blank">
+          🤗 Dataset on HuggingFace
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Key Results -->
+  <section id="results">
+    <div class="container">
+      <div class="section-label">Key Results</div>
+      <h2 class="section-title">Numbers That Matter</h2>
+      <p class="section-desc">
+        Evaluated on 15 synthetic benchmark conversations (50 turns each) across software engineering, finance, legal, and healthcare domains.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-card fade-in">
+          <div class="stat-value blue">8.461</div>
+          <div class="stat-label">Aggregate Judge Score</div>
+        </div>
+        <div class="stat-card fade-in">
+          <div class="stat-value green">93.3%</div>
+          <div class="stat-label">Constraint Survival Rate</div>
+        </div>
+        <div class="stat-card fade-in">
+          <div class="stat-value cyan">4.7×</div>
+          <div class="stat-label">Compression Ratio</div>
+        </div>
+        <div class="stat-card fade-in">
+          <div class="stat-value purple">33.3%</div>
+          <div class="stat-label">Compute Cost Reduction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem / Solution -->
+  <section id="problem" style="padding-top: 40px;">
+    <div class="container">
+      <div class="section-label">The Core Thesis</div>
+      <h2 class="section-title">Why Context Windows Are Not the Answer</h2>
+      <p class="section-desc">
+        The industry assumes larger context windows solve long conversations. This is fundamentally flawed. LLMs need curation, not capacity.
+      </p>
+      <div class="problem-solution fade-in">
+        <div class="ps-card problem">
+          <h3>🚫 The Problem</h3>
+          <ul>
+            <li>Full-history prompting causes non-linear cost growth and attention diffusion</li>
+            <li>"Lost in the Middle" effect — models forget constraints buried in long prompts</li>
+            <li>RAG retrieves relevant text but doesn't guarantee policy-critical constraints are foregrounded</li>
+            <li>Summary compression causes semantic drift on strict policy language</li>
+          </ul>
+        </div>
+        <div class="ps-card solution">
+          <h3>✅ HierMem's Solution</h3>
+          <ul>
+            <li>4-level memory hierarchy (L0→L3) inspired by OS virtual memory paging</li>
+            <li>Non-evictable constraint zone guarantees policy salience every turn</li>
+            <li>Stateless curator model handles routing — main model only does generation</li>
+            <li>Adaptive passthrough bypasses the hierarchy for short conversations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section id="architecture">
+    <div class="container">
+      <div class="section-label">System Design</div>
+      <h2 class="section-title">Runtime Architecture</h2>
+      <p class="section-desc">
+        A separation-of-responsibilities pipeline: the curator controls memory movement, the main model focuses on high-value generation.
+      </p>
+
+      <div class="arch-pipeline fade-in">
+        <div class="pipe-step">
+          <div class="step-icon">📥</div>
+          <div class="step-name">Curator</div>
+          <div class="step-detail">~1000 tokens, reads L0 index</div>
+        </div>
+        <div class="pipe-step">
+          <div class="step-icon">🔍</div>
+          <div class="step-name">Retrieval</div>
+          <div class="step-detail">Keyword · Semantic · Hybrid</div>
+        </div>
+        <div class="pipe-step">
+          <div class="step-icon">🧱</div>
+          <div class="step-name">Assembler</div>
+          <div class="step-detail">5-zone context packing</div>
+        </div>
+        <div class="pipe-step">
+          <div class="step-icon">🤖</div>
+          <div class="step-name">Main LLM</div>
+          <div class="step-detail">~6000-token budget</div>
+        </div>
+        <div class="pipe-step">
+          <div class="step-icon">📤</div>
+          <div class="step-name">Post-Proc</div>
+          <div class="step-detail">Extract & archive L0→L3</div>
+        </div>
+      </div>
+
+      <div class="arch-image fade-in">
+        <img src="ArchitectureDiagram.png" alt="HierMem Runtime Architecture Diagram" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Benchmark Results -->
+  <section id="benchmarks">
+    <div class="container">
+      <div class="section-label">Benchmark Comparison</div>
+      <h2 class="section-title">Aggregate Results Across All Domains</h2>
+      <p class="section-desc">
+        Architecture C (Qwen2.5-14B main model) evaluated against Raw LLM, RAG, and RAG+Summary baselines.
+      </p>
+
+      <div class="results-table-wrapper fade-in">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>System</th>
+              <th>Judge Score ↑</th>
+              <th>Constraint Survival ↑</th>
+              <th>Cost/Turn ↓</th>
+              <th>Compression</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Raw LLM</td>
+              <td>6.908</td>
+              <td>0.880</td>
+              <td>0.0264</td>
+              <td>1.0×</td>
+            </tr>
+            <tr>
+              <td>RAG</td>
+              <td>7.253</td>
+              <td>0.847</td>
+              <td>0.0198</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>RAG + Summary</td>
+              <td>7.614</td>
+              <td>0.867</td>
+              <td>0.0187</td>
+              <td>—</td>
+            </tr>
+            <tr class="highlight-row">
+              <td>🧠 HierMem</td>
+              <td class="best-value">8.461</td>
+              <td class="best-value">0.933</td>
+              <td class="best-value">0.0176</td>
+              <td class="best-value">4.7×</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Figures -->
+      <div class="figures-grid" style="margin-top: 50px;">
+        <figure class="figure-card fade-in">
+          <img src="figures/domain_aggregate_quality.png" alt="Domain Aggregate Quality" loading="lazy" />
+          <figcaption>Fig 1. Domain-level aggregate quality scores</figcaption>
+        </figure>
+        <figure class="figure-card fade-in">
+          <img src="figures/domain_aggregate_survival.png" alt="Domain Aggregate Survival" loading="lazy" />
+          <figcaption>Fig 2. Constraint survival rates by domain</figcaption>
+        </figure>
+        <figure class="figure-card fade-in">
+          <img src="figures/overall_context_pressure.png" alt="Context Pressure" loading="lazy" />
+          <figcaption>Fig 3. Context pressure — HierMem vs Raw LLM capacity ceiling</figcaption>
+        </figure>
+        <figure class="figure-card fade-in">
+          <img src="figures/overall_compression_ratio.png" alt="Compression Ratio" loading="lazy" />
+          <figcaption>Fig 4. Architectural compression ratio over conversation turns</figcaption>
+        </figure>
+        <figure class="figure-card fade-in">
+          <img src="figures/overall_pareto.png" alt="Pareto Front" loading="lazy" />
+          <figcaption>Fig 5. Cost-quality Pareto front — HierMem dominates the frontier</figcaption>
+        </figure>
+        <figure class="figure-card fade-in">
+          <img src="figures/domain_aggregate_pareto.png" alt="Domain Pareto" loading="lazy" />
+          <figcaption>Fig 6. Domain-level Pareto analysis</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Start -->
+  <section id="quickstart" style="padding-top: 40px;">
+    <div class="container">
+      <div class="section-label">Get Started</div>
+      <h2 class="section-title">Install in Seconds</h2>
+      <div class="code-block fade-in">
+<pre><span class="comment"># Install from PyPI</span>
+<span class="keyword">pip</span> install hiermem
+
+<span class="comment"># Basic usage</span>
+<span class="keyword">from</span> hiermem <span class="keyword">import</span> HierarchicalMemory, ConversationPipeline
+
+memory = HierarchicalMemory()
+pipeline = ConversationPipeline(memory=memory)
+
+<span class="comment"># Process a conversation turn</span>
+response = pipeline.process_turn(
+    user_message=<span class="string">"Explain the Kafka-to-Snowflake pipeline"</span>,
+    constraints=[<span class="string">"Always use exactly-once semantics"</span>]
+)
+</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Citation -->
+  <section id="citation" style="padding-top: 40px;">
+    <div class="container">
+      <div class="section-label">Citation</div>
+      <h2 class="section-title">Cite This Work</h2>
+      <div class="code-block fade-in">
+<pre>@software{doke2026hiermem,
+  title   = {HierMem: Constraint-Preserving Hierarchical Context
+             Management for Long-Horizon LLM Conversations},
+  author  = {Doke, Yash},
+  year    = {2026},
+  url     = {https://github.com/yashdoke7/llm-hiermem},
+  version = {1.0.4}
+}
+</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2>Ready to Try HierMem?</h2>
+      <p>Star the repo, install from PyPI, or explore the benchmark dataset.</p>
+      <div class="hero-buttons">
+        <a href="https://github.com/yashdoke7/llm-hiermem" class="btn btn-primary" target="_blank">
+          ⭐ Star on GitHub
+        </a>
+        <a href="https://huggingface.co/datasets/yashdoke7/hiermem-constraint-tracking" class="btn btn-outline" target="_blank">
+          📊 Explore Dataset
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>
+        Built by <a href="https://linkedin.com/in/yashdoke" target="_blank">Yash Doke</a> &middot;
+        <a href="https://github.com/yashdoke7/llm-hiermem" target="_blank">GitHub</a> &middot;
+        <a href="https://pypi.org/project/hiermem/" target="_blank">PyPI</a> &middot;
+        <a href="https://huggingface.co/datasets/yashdoke7/hiermem-constraint-tracking" target="_blank">HuggingFace</a>
+      </p>
+      <p style="margin-top: 8px; font-size: 0.78rem;">
+        © 2026 Yash Doke. MIT License.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scroll Animation Script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    });
+  </script>
+
+</body>
+</html>
