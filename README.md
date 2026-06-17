@@ -5,6 +5,7 @@
   **Hierarchical context management for long-horizon LLM conversations with explicit constraint preservation.**
 
   [![PyPI - Version](https://img.shields.io/pypi/v/hiermem.svg)](https://pypi.org/project/hiermem/)
+  [![Preprint: Research Square](https://img.shields.io/badge/Preprint-Research_Square-0b5c5e.svg)](https://www.researchsquare.com/article/rs-10055780/v1)
   [![GitHub Release](https://img.shields.io/github/v/release/yashdoke7/llm-hiermem?color=success&label=Release)](https://github.com/yashdoke7/llm-hiermem/releases/latest)
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
   [![Python](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
